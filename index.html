@@ -17,189 +17,392 @@
     --pink: #8b1450;
     --cream: #fff3d2;
     --green: #24552e;
-    --bg: #21130d;
+    --background: #21130d;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
+
     background:
-        radial-gradient(circle at center,
-            #4a3020 0%,
-            #21130d 55%,
-            #100907 100%);
+        radial-gradient(
+            circle at 50% 35%,
+            #4b3020 0%,
+            #24150f 48%,
+            #100806 100%
+        );
+
     color: var(--cream);
-    font-family: "Segoe UI", sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
 
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px 12px 35px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+    z-index: 5;
 }
 
 h1 {
-    margin: 8px 0 2px;
-    font-size: clamp(22px, 4vw, 34px);
+    margin: 0;
+    font-size: clamp(24px, 5vw, 38px);
     letter-spacing: 3px;
-    text-shadow: 0 3px 12px #000;
+    text-shadow: 0 3px 15px rgba(0,0,0,.7);
 }
 
 .subtitle {
-    margin: 0 0 12px;
-    opacity: .75;
-    font-size: 13px;
-    letter-spacing: 1px;
+    margin-top: 4px;
+    font-size: clamp(11px, 2vw, 14px);
+    letter-spacing: 1.5px;
+    opacity: .72;
 }
 
+/* =========================
+   STAGE
+========================= */
+
 .stage {
-    width: min(88vw, 650px);
-    aspect-ratio: 1;
+    width: min(92vw, 680px);
+    aspect-ratio: 1 / 1;
+
     position: relative;
+    flex-shrink: 0;
+
+    margin: 5px auto 0;
 }
+
+/* =========================
+   POOKALAM
+========================= */
 
 #pookalam {
     width: 100%;
     height: 100%;
+
     cursor: pointer;
 
-    filter:
-        drop-shadow(0 18px 25px rgba(0,0,0,.6))
-        drop-shadow(0 0 25px rgba(255,180,30,.15));
+    transform-origin: center;
 
-    transition: filter .3s;
+    filter:
+        drop-shadow(0 20px 25px rgba(0,0,0,.65))
+        drop-shadow(0 0 30px rgba(255,190,40,.18));
+
+    transition: filter .3s ease;
 }
 
 #pookalam:hover {
     filter:
-        drop-shadow(0 18px 25px rgba(0,0,0,.65))
-        drop-shadow(0 0 35px rgba(255,190,40,.3));
+        drop-shadow(0 20px 28px rgba(0,0,0,.7))
+        drop-shadow(0 0 45px rgba(255,190,40,.32));
 }
 
 .rotate {
-    animation: rotatePookalam 1.8s cubic-bezier(.65,.05,.25,1);
+    animation: rotatePookalam 1.5s cubic-bezier(.65,.05,.25,1);
 }
 
 @keyframes rotatePookalam {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-/* PETALS */
+/* =========================
+   PETALS
+========================= */
 
 .petal {
     transform-box: fill-box;
     transform-origin: center;
+
     transition:
         transform .25s ease,
         filter .25s ease;
-    cursor: pointer;
 }
 
 .petal:hover {
     transform: scale(1.08);
-    filter: brightness(1.25);
+    filter: brightness(1.2);
 }
 
-/* LITTLE FLOWERS */
+/* =========================
+   FLOWERS
+========================= */
 
 .flower {
-    transition: transform .2s ease, opacity .2s ease;
+    transition:
+        transform .2s ease,
+        filter .2s ease;
 }
 
 .flower:hover {
-    transform: scale(1.25);
+    transform: scale(1.3);
+    filter: brightness(1.2);
 }
 
-/* DIYAS */
+/* =========================
+   DIYAS
+========================= */
 
 .diya {
     position: absolute;
-    font-size: clamp(26px, 5vw, 42px);
+
+    font-size: clamp(25px, 5vw, 44px);
+
+    user-select: none;
+
     filter:
         drop-shadow(0 0 5px #ff8c00)
-        drop-shadow(0 0 14px #ffb000);
+        drop-shadow(0 0 15px #ffae00);
 
-    animation: diyaGlow 1.4s infinite alternate;
-    user-select: none;
+    animation: diyaGlow 1.5s infinite alternate;
 }
 
-.diya1 { top: -3%; left: -3%; }
-.diya2 { top: -3%; right: -3%; }
-.diya3 { bottom: -3%; left: -3%; }
-.diya4 { bottom: -3%; right: -3%; }
+.diya1 {
+    top: -2%;
+    left: -2%;
+}
+
+.diya2 {
+    top: -2%;
+    right: -2%;
+}
+
+.diya3 {
+    bottom: -2%;
+    left: -2%;
+}
+
+.diya4 {
+    bottom: -2%;
+    right: -2%;
+}
 
 @keyframes diyaGlow {
+
     from {
         transform: scale(.92);
         filter:
             drop-shadow(0 0 4px #ff8c00)
-            drop-shadow(0 0 8px #ffb000);
+            drop-shadow(0 0 8px #ffae00);
     }
 
     to {
         transform: scale(1.08);
         filter:
             drop-shadow(0 0 8px #ff8c00)
-            drop-shadow(0 0 20px #ffb000);
+            drop-shadow(0 0 22px #ffae00);
     }
 }
 
+/* =========================
+   CONTROLS
+========================= */
+
 .controls {
-    margin-top: 8px;
     display: flex;
-    gap: 10px;
     align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
 }
 
-button {
-    width: 34px;
-    height: 34px;
+.colorButton {
+    width: 38px;
+    height: 38px;
+
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,.65);
+
+    border: 2px solid rgba(255,255,255,.7);
+
     cursor: pointer;
-    transition: transform .2s;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
 }
 
-button:hover {
+.colorButton:hover {
     transform: scale(1.15);
+
+    box-shadow:
+        0 0 12px rgba(255,255,255,.4);
 }
 
 .classic {
-    background: linear-gradient(135deg,
-        #8b1450,
-        #f07812,
-        #f6c400);
+    background:
+        linear-gradient(
+            135deg,
+            #8b1450 0%,
+            #f07812 50%,
+            #f6c400 100%
+        );
 }
 
 .sunset {
-    background: linear-gradient(135deg,
-        #d4145a,
-        #ff6b35,
-        #ffd23f);
+    background:
+        linear-gradient(
+            135deg,
+            #d4145a 0%,
+            #ff6b35 50%,
+            #ffd23f 100%
+        );
 }
 
 .meadow {
-    background: linear-gradient(135deg,
-        #146b4d,
-        #f6c400,
-        #f07812);
+    background:
+        linear-gradient(
+            135deg,
+            #146b4d 0%,
+            #f6c400 50%,
+            #e76f16 100%
+        );
 }
 
+/* =========================
+   FOOTER TEXT
+========================= */
+
 .hint {
-    margin-top: 7px;
+    margin-top: 8px;
+
     font-size: 11px;
-    opacity: .55;
+
     letter-spacing: 1px;
+
+    opacity: .55;
+
+    text-align: center;
+}
+
+.credit {
+    margin-top: 18px;
+
+    font-size: 11px;
+
+    opacity: .35;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding:
+            14px
+            8px
+            30px;
+
+        justify-content: flex-start;
+    }
+
+    .header {
+        margin-bottom: 4px;
+    }
+
+    h1 {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .stage {
+        width: min(94vw, 520px);
+        margin-top: 5px;
+    }
+
+    .controls {
+        margin-top: 12px;
+    }
+
+    .colorButton {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hint {
+        margin-top: 7px;
+    }
+}
+
+/* =========================
+   VERY SMALL PHONES
+========================= */
+
+@media (max-width: 380px) {
+
+    body {
+        padding-top: 10px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+    }
+
+    .stage {
+        width: 92vw;
+    }
+
+    .diya {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
 
+
 <body>
 
-<h1>Happy Onam 🌸</h1>
-<div class="subtitle">A little pookalam, made with code</div>
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        Happy Onam 🌸
+    </h1>
+
+    <div class="subtitle">
+        A little pookalam, made with code
+    </div>
+
+</div>
+
+
+<!-- POOKALAM AREA -->
 
 <div class="stage">
 
@@ -208,84 +411,160 @@ button:hover {
     <div class="diya diya3">🪔</div>
     <div class="diya diya4">🪔</div>
 
-    <svg id="pookalam"
-         viewBox="0 0 800 800"
-         xmlns="http://www.w3.org/2000/svg">
+
+    <svg
+        id="pookalam"
+        viewBox="0 0 800 800"
+        xmlns="http://www.w3.org/2000/svg"
+    >
 
         <defs>
 
-            <!-- Flower texture -->
-            <filter id="softGlow">
-                <feGaussianBlur stdDeviation="2"/>
-            </filter>
+            <!-- Main petal -->
 
-            <!-- Petal shape -->
-            <path id="petalShape"
-                d="M400 400
-                   C360 350 350 285 400 230
-                   C450 285 440 350 400 400Z"/>
+            <path
+                id="petalShape"
+                d="
+                    M400 400
+
+                    C350 350
+                    345 285
+                    400 225
+
+                    C455 285
+                    450 350
+                    400 400
+
+                    Z
+                "
+            />
 
         </defs>
 
-        <!-- Background -->
-        <circle cx="400" cy="400" r="395"
-                fill="#fff4df"/>
 
-        <!-- OUTER FLOWER RINGS -->
+        <!-- =====================
+             BASE
+        ====================== -->
+
+        <circle
+            cx="400"
+            cy="400"
+            r="398"
+            fill="#fff3d2"
+        />
+
+
+        <!-- =====================
+             CONCENTRIC RINGS
+        ====================== -->
+
         <g id="rings"></g>
 
-        <!-- CENTRAL FLOWER -->
+
+        <!-- =====================
+             TEXTURE FLOWERS
+        ====================== -->
+
+        <g id="textureFlowers"></g>
+
+
+        <!-- =====================
+             CENTRAL PETALS
+        ====================== -->
+
         <g id="centralFlower"></g>
 
-        <!-- SMALL DECORATIVE FLOWERS -->
+
+        <!-- =====================
+             SMALL WHITE FLOWERS
+        ====================== -->
+
         <g id="smallFlowers"></g>
 
-        <!-- CENTER -->
+
+        <!-- =====================
+             CENTER
+        ====================== -->
+
         <g id="center">
 
-            <circle cx="400" cy="400" r="65"
-                    fill="#24552e"/>
+            <circle
+                cx="400"
+                cy="400"
+                r="67"
+                fill="#24552e"
+            />
 
-            <circle cx="400" cy="400" r="49"
-                    fill="#d4145a"/>
+            <circle
+                cx="400"
+                cy="400"
+                r="52"
+                fill="#8b1450"
+            />
 
-            <circle cx="400" cy="400" r="34"
-                    fill="#f6c400"/>
+            <circle
+                cx="400"
+                cy="400"
+                r="37"
+                fill="#f6c400"
+            />
 
-            <circle cx="400" cy="400" r="17"
-                    fill="#f07812"/>
+            <circle
+                cx="400"
+                cy="400"
+                r="19"
+                fill="#f07812"
+            />
 
         </g>
 
     </svg>
+
 </div>
+
+
+<!-- COLOUR CONTROLS -->
 
 <div class="controls">
 
-    <button class="classic"
-            onclick="setTheme('classic')"
-            title="Classic"></button>
+    <button
+        class="colorButton classic"
+        onclick="setTheme('classic')"
+        title="Classic colours"
+        aria-label="Classic colours"
+    ></button>
 
-    <button class="sunset"
-            onclick="setTheme('sunset')"
-            title="Sunset"></button>
+    <button
+        class="colorButton sunset"
+        onclick="setTheme('sunset')"
+        title="Sunset colours"
+        aria-label="Sunset colours"
+    ></button>
 
-    <button class="meadow"
-            onclick="setTheme('meadow')"
-            title="Meadow"></button>
+    <button
+        class="colorButton meadow"
+        onclick="setTheme('meadow')"
+        title="Meadow colours"
+        aria-label="Meadow colours"
+    ></button>
 
 </div>
 
+
 <div class="hint">
-    click the pookalam ✨
+    click the pookalam to make it bloom ✨
+</div>
+
+<div class="credit">
+    Made for Code-a-Pookalam 🌼
 </div>
 
 
 <script>
 
-/* -------------------------
-   COLOUR THEMES
-------------------------- */
+/* =====================================
+   THEMES
+===================================== */
 
 const themes = {
 
@@ -293,21 +572,24 @@ const themes = {
         yellow: "#f6c400",
         orange: "#f07812",
         pink: "#8b1450",
-        cream: "#fff3d2"
+        cream: "#fff3d2",
+        green: "#24552e"
     },
 
     sunset: {
         yellow: "#ffd23f",
         orange: "#ff6b35",
         pink: "#d4145a",
-        cream: "#fff0d0"
+        cream: "#fff0d0",
+        green: "#24552e"
     },
 
     meadow: {
         yellow: "#f6c400",
         orange: "#e76f16",
         pink: "#146b4d",
-        cream: "#fff3d2"
+        cream: "#fff3d2",
+        green: "#24552e"
     }
 
 };
@@ -315,279 +597,536 @@ const themes = {
 let currentTheme = themes.classic;
 
 
-/* -------------------------
+/* =====================================
    SVG HELPERS
-------------------------- */
+===================================== */
 
-const svgNS = "http://www.w3.org/2000/svg";
+const svgNS =
+    "http://www.w3.org/2000/svg";
 
-function createCircle(cx, cy, r, fill) {
 
-    const c = document.createElementNS(svgNS, "circle");
+function createCircle(
+    cx,
+    cy,
+    radius,
+    fill
+) {
 
-    c.setAttribute("cx", cx);
-    c.setAttribute("cy", cy);
-    c.setAttribute("r", r);
-    c.setAttribute("fill", fill);
+    const circle =
+        document.createElementNS(
+            svgNS,
+            "circle"
+        );
 
-    return c;
+    circle.setAttribute(
+        "cx",
+        cx
+    );
+
+    circle.setAttribute(
+        "cy",
+        cy
+    );
+
+    circle.setAttribute(
+        "r",
+        radius
+    );
+
+    circle.setAttribute(
+        "fill",
+        fill
+    );
+
+    return circle;
 }
 
 
-/* -------------------------
+/* =====================================
    CONCENTRIC RINGS
-------------------------- */
+===================================== */
 
-const rings = document.getElementById("rings");
+const rings =
+    document.getElementById("rings");
+
 
 const ringData = [
-    [385, "#8b1450"],
-    [365, "#f6c400"],
-    [342, "#f07812"],
-    [318, "#fff3d2"],
-    [294, "#8b1450"],
-    [270, "#f07812"],
-    [245, "#fff3d2"],
-    [220, "#8b1450"],
-    [195, "#f6c400"]
+
+    [388, "pink"],
+
+    [369, "yellow"],
+
+    [349, "orange"],
+
+    [329, "cream"],
+
+    [308, "pink"],
+
+    [287, "orange"],
+
+    [266, "cream"],
+
+    [245, "pink"],
+
+    [224, "yellow"],
+
+    [202, "orange"]
+
 ];
 
-ringData.forEach(([r, color]) => {
 
-    const ring = createCircle(400, 400, r, color);
+function buildRings() {
 
-    ring.style.transition = "filter .3s";
+    rings.innerHTML = "";
 
-    rings.appendChild(ring);
+    ringData.forEach(
+        ([radius, colour]) => {
 
-});
+            const circle =
+                createCircle(
+                    400,
+                    400,
+                    radius,
+                    currentTheme[colour]
+                );
+
+            rings.appendChild(circle);
+
+        }
+    );
+}
 
 
-/* -------------------------
-   FLOWER PETALS
-------------------------- */
+/* =====================================
+   FLOWER TEXTURE
+===================================== */
 
-const centralFlower =
-    document.getElementById("centralFlower");
+const textureFlowers =
+    document.getElementById(
+        "textureFlowers"
+    );
 
-for (let i = 0; i < 8; i++) {
+
+function createFlower(
+    x,
+    y,
+    size,
+    colour,
+    petals = 6
+) {
 
     const group =
-        document.createElementNS(svgNS, "g");
+        document.createElementNS(
+            svgNS,
+            "g"
+        );
 
     group.setAttribute(
         "transform",
-        `rotate(${i * 45} 400 400)`
+        `translate(${x} ${y})`
     );
 
-    const petal =
-        document.createElementNS(svgNS, "use");
-
-    petal.setAttribute(
-        "href",
-        "#petalShape"
+    group.classList.add(
+        "flower"
     );
 
-    petal.setAttribute(
-        "fill",
-        i % 2 === 0
-            ? currentTheme.yellow
-            : currentTheme.orange
+
+    for (
+        let i = 0;
+        i < petals;
+        i++
+    ) {
+
+        const angle =
+            (Math.PI * 2 * i) /
+            petals;
+
+        const px =
+            Math.cos(angle) * size;
+
+        const py =
+            Math.sin(angle) * size;
+
+
+        const petal =
+            createCircle(
+                px,
+                py,
+                size * .75,
+                colour
+            );
+
+        group.appendChild(
+            petal
+        );
+    }
+
+
+    const center =
+        createCircle(
+            0,
+            0,
+            size * .55,
+            currentTheme.orange
+        );
+
+    group.appendChild(
+        center
     );
 
-    petal.setAttribute(
-        "stroke",
-        currentTheme.cream
-    );
 
-    petal.setAttribute(
-        "stroke-width",
-        "9"
-    );
-
-    petal.classList.add("petal");
-
-    group.appendChild(petal);
-
-    centralFlower.appendChild(group);
+    return group;
 }
 
 
-/* -------------------------
-   SMALL WHITE FLOWERS
-------------------------- */
+/* =====================================
+   RANDOM-LOOKING RADIAL FLOWERS
+===================================== */
 
-const smallFlowers =
-    document.getElementById("smallFlowers");
+function buildTexture() {
 
-for (let ring = 0; ring < 2; ring++) {
+    textureFlowers.innerHTML = "";
 
-    const radius =
-        ring === 0 ? 170 : 320;
 
-    const count =
-        ring === 0 ? 16 : 32;
+    /*
+       Each ring gets its own flower
+       arrangement.
+    */
 
-    for (let i = 0; i < count; i++) {
+    const layers = [
 
-        const angle =
-            (Math.PI * 2 * i) / count;
+        {
+            radius: 355,
+            count: 56,
+            size: 6,
+            colour: "yellow"
+        },
 
-        const x =
-            400 + Math.cos(angle) * radius;
+        {
+            radius: 335,
+            count: 50,
+            size: 6,
+            colour: "orange"
+        },
 
-        const y =
-            400 + Math.sin(angle) * radius;
+        {
+            radius: 315,
+            count: 46,
+            size: 5,
+            colour: "cream"
+        },
 
-        const flower =
-            document.createElementNS(svgNS, "g");
+        {
+            radius: 292,
+            count: 42,
+            size: 5,
+            colour: "pink"
+        },
 
-        flower.setAttribute(
-            "transform",
-            `translate(${x} ${y})`
-        );
+        {
+            radius: 270,
+            count: 38,
+            size: 5,
+            colour: "orange"
+        },
 
-        flower.classList.add("flower");
-
-        /* 5 petals */
-
-        for (let p = 0; p < 5; p++) {
-
-            const a =
-                (Math.PI * 2 * p) / 5;
-
-            const px =
-                Math.cos(a) * 8;
-
-            const py =
-                Math.sin(a) * 8;
-
-            const petal =
-                createCircle(
-                    px,
-                    py,
-                    6,
-                    currentTheme.cream
-                );
-
-            flower.appendChild(petal);
+        {
+            radius: 248,
+            count: 34,
+            size: 5,
+            colour: "yellow"
         }
 
-        const center =
-            createCircle(
-                0,
-                0,
-                4,
-                currentTheme.orange
+    ];
+
+
+    layers.forEach(layer => {
+
+        for (
+            let i = 0;
+            i < layer.count;
+            i++
+        ) {
+
+            const angle =
+                (Math.PI * 2 * i) /
+                layer.count;
+
+            /*
+               Slight variation makes it
+               feel less mechanically perfect.
+            */
+
+            const offset =
+                (i % 3 - 1) * 2;
+
+            const radius =
+                layer.radius + offset;
+
+
+            const x =
+                400 +
+                Math.cos(angle) *
+                radius;
+
+            const y =
+                400 +
+                Math.sin(angle) *
+                radius;
+
+
+            const flower =
+                createFlower(
+                    x,
+                    y,
+                    layer.size,
+                    currentTheme[
+                        layer.colour
+                    ],
+                    5
+                );
+
+
+            textureFlowers.appendChild(
+                flower
             );
 
-        flower.appendChild(center);
+        }
 
-        smallFlowers.appendChild(flower);
+    });
+}
+
+
+/* =====================================
+   CENTRAL 8-PETAL FLOWER
+===================================== */
+
+const centralFlower =
+    document.getElementById(
+        "centralFlower"
+    );
+
+
+function buildCentralFlower() {
+
+    centralFlower.innerHTML = "";
+
+
+    for (
+        let i = 0;
+        i < 8;
+        i++
+    ) {
+
+        const group =
+            document.createElementNS(
+                svgNS,
+                "g"
+            );
+
+
+        group.setAttribute(
+            "transform",
+            `rotate(${i * 45} 400 400)`
+        );
+
+
+        const petal =
+            document.createElementNS(
+                svgNS,
+                "use"
+            );
+
+
+        petal.setAttribute(
+            "href",
+            "#petalShape"
+        );
+
+
+        petal.setAttribute(
+            "fill",
+            i % 2 === 0
+                ? currentTheme.yellow
+                : currentTheme.orange
+        );
+
+
+        petal.setAttribute(
+            "stroke",
+            currentTheme.cream
+        );
+
+
+        petal.setAttribute(
+            "stroke-width",
+            "10"
+        );
+
+
+        petal.classList.add(
+            "petal"
+        );
+
+
+        group.appendChild(
+            petal
+        );
+
+
+        centralFlower.appendChild(
+            group
+        );
+
     }
 }
 
 
-/* -------------------------
-   CLICK TO ROTATE
-------------------------- */
+/* =====================================
+   SMALL FLOWERS AROUND CENTER
+===================================== */
+
+const smallFlowers =
+    document.getElementById(
+        "smallFlowers"
+    );
+
+
+function buildSmallFlowers() {
+
+    smallFlowers.innerHTML = "";
+
+
+    const layers = [
+
+        {
+            radius: 170,
+            count: 16,
+            size: 7
+        },
+
+        {
+            radius: 215,
+            count: 24,
+            size: 5
+        }
+
+    ];
+
+
+    layers.forEach(layer => {
+
+        for (
+            let i = 0;
+            i < layer.count;
+            i++
+        ) {
+
+            const angle =
+                (Math.PI * 2 * i) /
+                layer.count;
+
+
+            const x =
+                400 +
+                Math.cos(angle) *
+                layer.radius;
+
+            const y =
+                400 +
+                Math.sin(angle) *
+                layer.radius;
+
+
+            const flower =
+                createFlower(
+                    x,
+                    y,
+                    layer.size,
+                    currentTheme.cream,
+                    5
+                );
+
+
+            smallFlowers.appendChild(
+                flower
+            );
+
+        }
+
+    });
+}
+
+
+/* =====================================
+   BUILD EVERYTHING
+===================================== */
+
+function buildPookalam() {
+
+    buildRings();
+
+    buildTexture();
+
+    buildCentralFlower();
+
+    buildSmallFlowers();
+
+}
+
+
+/* =====================================
+   ROTATION
+===================================== */
 
 const pookalam =
-    document.getElementById("pookalam");
-
-pookalam.addEventListener("click", () => {
-
-    pookalam.classList.remove("rotate");
-
-    /* restart animation */
-
-    void pookalam.offsetWidth;
-
-    pookalam.classList.add("rotate");
-
-});
+    document.getElementById(
+        "pookalam"
+    );
 
 
-/* -------------------------
-   CHANGE THEME
-------------------------- */
+pookalam.addEventListener(
+    "click",
+    () => {
+
+        pookalam.classList.remove(
+            "rotate"
+        );
+
+        /*
+           Force browser to restart
+           the animation.
+        */
+
+        void pookalam.offsetWidth;
+
+        pookalam.classList.add(
+            "rotate"
+        );
+
+    }
+);
+
+
+/* =====================================
+   THEME SWITCHING
+===================================== */
 
 function setTheme(name) {
 
-    const t = themes[name];
+    currentTheme =
+        themes[name];
 
-    document.documentElement.style.setProperty(
-        "--yellow", t.yellow
-    );
+    buildPookalam();
 
-    document.documentElement.style.setProperty(
-        "--orange", t.orange
-    );
-
-    document.documentElement.style.setProperty(
-        "--pink", t.pink
-    );
-
-    document.documentElement.style.setProperty(
-        "--cream", t.cream
-    );
-
-    // Change the outer flower rings
-    const ringColors = [
-        t.pink,
-        t.yellow,
-        t.orange,
-        t.cream,
-        t.pink,
-        t.orange,
-        t.cream,
-        t.pink,
-        t.yellow
-    ];
-
-    const ringCircles =
-        document.querySelectorAll("#rings circle");
-
-    ringCircles.forEach((circle, i) => {
-        circle.setAttribute("fill", ringColors[i]);
-    });
-
-    // Change the 8 central petals
-    document.querySelectorAll(".petal").forEach((petal, i) => {
-        petal.setAttribute(
-            "fill",
-            i % 2 === 0 ? t.yellow : t.orange
-        );
-
-        petal.setAttribute(
-            "stroke",
-            t.cream
-        );
-    });
-
-    // Change small flower petals
-    document.querySelectorAll(".flower circle").forEach(circle => {
-        circle.setAttribute("fill", t.cream);
-    });
-
-    // Change small flower centres
-    document.querySelectorAll(".flower circle:last-child").forEach(circle => {
-        circle.setAttribute("fill", t.orange);
-    });
-
-    // Change centre flower
-    document.querySelector("#center circle:nth-child(1)")
-        .setAttribute("fill", t.green || "#24552e");
-
-    document.querySelector("#center circle:nth-child(2)")
-        .setAttribute("fill", t.pink);
-
-    document.querySelector("#center circle:nth-child(3)")
-        .setAttribute("fill", t.yellow);
-
-    document.querySelector("#center circle:nth-child(4)")
-        .setAttribute("fill", t.orange);
 }
+
+
+/* =====================================
+   INITIAL BUILD
+===================================== */
+
+buildPookalam();
 
 </script>
 
