@@ -514,17 +514,79 @@ pookalam.addEventListener("click", () => {
 
 function setTheme(name) {
 
-    currentTheme = themes[name];
+    const t = themes[name];
 
-    /*
-       Rebuild the page so every
-       generated flower receives
-       the new colours.
-    */
+    document.documentElement.style.setProperty(
+        "--yellow", t.yellow
+    );
 
-    location.hash = name;
+    document.documentElement.style.setProperty(
+        "--orange", t.orange
+    );
 
-    location.reload();
+    document.documentElement.style.setProperty(
+        "--pink", t.pink
+    );
+
+    document.documentElement.style.setProperty(
+        "--cream", t.cream
+    );
+
+    // Change the outer flower rings
+    const ringColors = [
+        t.pink,
+        t.yellow,
+        t.orange,
+        t.cream,
+        t.pink,
+        t.orange,
+        t.cream,
+        t.pink,
+        t.yellow
+    ];
+
+    const ringCircles =
+        document.querySelectorAll("#rings circle");
+
+    ringCircles.forEach((circle, i) => {
+        circle.setAttribute("fill", ringColors[i]);
+    });
+
+    // Change the 8 central petals
+    document.querySelectorAll(".petal").forEach((petal, i) => {
+        petal.setAttribute(
+            "fill",
+            i % 2 === 0 ? t.yellow : t.orange
+        );
+
+        petal.setAttribute(
+            "stroke",
+            t.cream
+        );
+    });
+
+    // Change small flower petals
+    document.querySelectorAll(".flower circle").forEach(circle => {
+        circle.setAttribute("fill", t.cream);
+    });
+
+    // Change small flower centres
+    document.querySelectorAll(".flower circle:last-child").forEach(circle => {
+        circle.setAttribute("fill", t.orange);
+    });
+
+    // Change centre flower
+    document.querySelector("#center circle:nth-child(1)")
+        .setAttribute("fill", t.green || "#24552e");
+
+    document.querySelector("#center circle:nth-child(2)")
+        .setAttribute("fill", t.pink);
+
+    document.querySelector("#center circle:nth-child(3)")
+        .setAttribute("fill", t.yellow);
+
+    document.querySelector("#center circle:nth-child(4)")
+        .setAttribute("fill", t.orange);
 }
 
 </script>
