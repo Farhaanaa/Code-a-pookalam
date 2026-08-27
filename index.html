@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code-a-Pookalam 🌸</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #f6c400;
+    --orange: #f07812;
+    --pink: #8b1450;
+    --cream: #fff3d2;
+    --green: #24552e;
+    --bg: #21130d;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center,
+            #4a3020 0%,
+            #21130d 55%,
+            #100907 100%);
+    color: var(--cream);
+    font-family: "Segoe UI", sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+h1 {
+    margin: 8px 0 2px;
+    font-size: clamp(22px, 4vw, 34px);
+    letter-spacing: 3px;
+    text-shadow: 0 3px 12px #000;
+}
+
+.subtitle {
+    margin: 0 0 12px;
+    opacity: .75;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.stage {
+    width: min(88vw, 650px);
+    aspect-ratio: 1;
+    position: relative;
+}
+
+#pookalam {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+
+    filter:
+        drop-shadow(0 18px 25px rgba(0,0,0,.6))
+        drop-shadow(0 0 25px rgba(255,180,30,.15));
+
+    transition: filter .3s;
+}
+
+#pookalam:hover {
+    filter:
+        drop-shadow(0 18px 25px rgba(0,0,0,.65))
+        drop-shadow(0 0 35px rgba(255,190,40,.3));
+}
+
+.rotate {
+    animation: rotatePookalam 1.8s cubic-bezier(.65,.05,.25,1);
+}
+
+@keyframes rotatePookalam {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* PETALS */
+
+.petal {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+    cursor: pointer;
+}
+
+.petal:hover {
+    transform: scale(1.08);
+    filter: brightness(1.25);
+}
+
+/* LITTLE FLOWERS */
+
+.flower {
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.flower:hover {
+    transform: scale(1.25);
+}
+
+/* DIYAS */
+
+.diya {
+    position: absolute;
+    font-size: clamp(26px, 5vw, 42px);
+    filter:
+        drop-shadow(0 0 5px #ff8c00)
+        drop-shadow(0 0 14px #ffb000);
+
+    animation: diyaGlow 1.4s infinite alternate;
+    user-select: none;
+}
+
+.diya1 { top: -3%; left: -3%; }
+.diya2 { top: -3%; right: -3%; }
+.diya3 { bottom: -3%; left: -3%; }
+.diya4 { bottom: -3%; right: -3%; }
+
+@keyframes diyaGlow {
+    from {
+        transform: scale(.92);
+        filter:
+            drop-shadow(0 0 4px #ff8c00)
+            drop-shadow(0 0 8px #ffb000);
+    }
+
+    to {
+        transform: scale(1.08);
+        filter:
+            drop-shadow(0 0 8px #ff8c00)
+            drop-shadow(0 0 20px #ffb000);
+    }
+}
+
+.controls {
+    margin-top: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.65);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+.classic {
+    background: linear-gradient(135deg,
+        #8b1450,
+        #f07812,
+        #f6c400);
+}
+
+.sunset {
+    background: linear-gradient(135deg,
+        #d4145a,
+        #ff6b35,
+        #ffd23f);
+}
+
+.meadow {
+    background: linear-gradient(135deg,
+        #146b4d,
+        #f6c400,
+        #f07812);
+}
+
+.hint {
+    margin-top: 7px;
+    font-size: 11px;
+    opacity: .55;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Onam 🌸</h1>
+<div class="subtitle">A little pookalam, made with code</div>
+
+<div class="stage">
+
+    <div class="diya diya1">🪔</div>
+    <div class="diya diya2">🪔</div>
+    <div class="diya diya3">🪔</div>
+    <div class="diya diya4">🪔</div>
+
+    <svg id="pookalam"
+         viewBox="0 0 800 800"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <!-- Flower texture -->
+            <filter id="softGlow">
+                <feGaussianBlur stdDeviation="2"/>
+            </filter>
+
+            <!-- Petal shape -->
+            <path id="petalShape"
+                d="M400 400
+                   C360 350 350 285 400 230
+                   C450 285 440 350 400 400Z"/>
+
+        </defs>
+
+        <!-- Background -->
+        <circle cx="400" cy="400" r="395"
+                fill="#fff4df"/>
+
+        <!-- OUTER FLOWER RINGS -->
+        <g id="rings"></g>
+
+        <!-- CENTRAL FLOWER -->
+        <g id="centralFlower"></g>
+
+        <!-- SMALL DECORATIVE FLOWERS -->
+        <g id="smallFlowers"></g>
+
+        <!-- CENTER -->
+        <g id="center">
+
+            <circle cx="400" cy="400" r="65"
+                    fill="#24552e"/>
+
+            <circle cx="400" cy="400" r="49"
+                    fill="#d4145a"/>
+
+            <circle cx="400" cy="400" r="34"
+                    fill="#f6c400"/>
+
+            <circle cx="400" cy="400" r="17"
+                    fill="#f07812"/>
+
+        </g>
+
+    </svg>
+</div>
+
+<div class="controls">
+
+    <button class="classic"
+            onclick="setTheme('classic')"
+            title="Classic"></button>
+
+    <button class="sunset"
+            onclick="setTheme('sunset')"
+            title="Sunset"></button>
+
+    <button class="meadow"
+            onclick="setTheme('meadow')"
+            title="Meadow"></button>
+
+</div>
+
+<div class="hint">
+    click the pookalam ✨
+</div>
+
+
+<script>
+
+/* -------------------------
+   COLOUR THEMES
+------------------------- */
+
+const themes = {
+
+    classic: {
+        yellow: "#f6c400",
+        orange: "#f07812",
+        pink: "#8b1450",
+        cream: "#fff3d2"
+    },
+
+    sunset: {
+        yellow: "#ffd23f",
+        orange: "#ff6b35",
+        pink: "#d4145a",
+        cream: "#fff0d0"
+    },
+
+    meadow: {
+        yellow: "#f6c400",
+        orange: "#e76f16",
+        pink: "#146b4d",
+        cream: "#fff3d2"
+    }
+
+};
+
+let currentTheme = themes.classic;
+
+
+/* -------------------------
+   SVG HELPERS
+------------------------- */
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+function createCircle(cx, cy, r, fill) {
+
+    const c = document.createElementNS(svgNS, "circle");
+
+    c.setAttribute("cx", cx);
+    c.setAttribute("cy", cy);
+    c.setAttribute("r", r);
+    c.setAttribute("fill", fill);
+
+    return c;
+}
+
+
+/* -------------------------
+   CONCENTRIC RINGS
+------------------------- */
+
+const rings = document.getElementById("rings");
+
+const ringData = [
+    [385, "#8b1450"],
+    [365, "#f6c400"],
+    [342, "#f07812"],
+    [318, "#fff3d2"],
+    [294, "#8b1450"],
+    [270, "#f07812"],
+    [245, "#fff3d2"],
+    [220, "#8b1450"],
+    [195, "#f6c400"]
+];
+
+ringData.forEach(([r, color]) => {
+
+    const ring = createCircle(400, 400, r, color);
+
+    ring.style.transition = "filter .3s";
+
+    rings.appendChild(ring);
+
+});
+
+
+/* -------------------------
+   FLOWER PETALS
+------------------------- */
+
+const centralFlower =
+    document.getElementById("centralFlower");
+
+for (let i = 0; i < 8; i++) {
+
+    const group =
+        document.createElementNS(svgNS, "g");
+
+    group.setAttribute(
+        "transform",
+        `rotate(${i * 45} 400 400)`
+    );
+
+    const petal =
+        document.createElementNS(svgNS, "use");
+
+    petal.setAttribute(
+        "href",
+        "#petalShape"
+    );
+
+    petal.setAttribute(
+        "fill",
+        i % 2 === 0
+            ? currentTheme.yellow
+            : currentTheme.orange
+    );
+
+    petal.setAttribute(
+        "stroke",
+        currentTheme.cream
+    );
+
+    petal.setAttribute(
+        "stroke-width",
+        "9"
+    );
+
+    petal.classList.add("petal");
+
+    group.appendChild(petal);
+
+    centralFlower.appendChild(group);
+}
+
+
+/* -------------------------
+   SMALL WHITE FLOWERS
+------------------------- */
+
+const smallFlowers =
+    document.getElementById("smallFlowers");
+
+for (let ring = 0; ring < 2; ring++) {
+
+    const radius =
+        ring === 0 ? 170 : 320;
+
+    const count =
+        ring === 0 ? 16 : 32;
+
+    for (let i = 0; i < count; i++) {
+
+        const angle =
+            (Math.PI * 2 * i) / count;
+
+        const x =
+            400 + Math.cos(angle) * radius;
+
+        const y =
+            400 + Math.sin(angle) * radius;
+
+        const flower =
+            document.createElementNS(svgNS, "g");
+
+        flower.setAttribute(
+            "transform",
+            `translate(${x} ${y})`
+        );
+
+        flower.classList.add("flower");
+
+        /* 5 petals */
+
+        for (let p = 0; p < 5; p++) {
+
+            const a =
+                (Math.PI * 2 * p) / 5;
+
+            const px =
+                Math.cos(a) * 8;
+
+            const py =
+                Math.sin(a) * 8;
+
+            const petal =
+                createCircle(
+                    px,
+                    py,
+                    6,
+                    currentTheme.cream
+                );
+
+            flower.appendChild(petal);
+        }
+
+        const center =
+            createCircle(
+                0,
+                0,
+                4,
+                currentTheme.orange
+            );
+
+        flower.appendChild(center);
+
+        smallFlowers.appendChild(flower);
+    }
+}
+
+
+/* -------------------------
+   CLICK TO ROTATE
+------------------------- */
+
+const pookalam =
+    document.getElementById("pookalam");
+
+pookalam.addEventListener("click", () => {
+
+    pookalam.classList.remove("rotate");
+
+    /* restart animation */
+
+    void pookalam.offsetWidth;
+
+    pookalam.classList.add("rotate");
+
+});
+
+
+/* -------------------------
+   CHANGE THEME
+------------------------- */
+
+function setTheme(name) {
+
+    currentTheme = themes[name];
+
+    /*
+       Rebuild the page so every
+       generated flower receives
+       the new colours.
+    */
+
+    location.hash = name;
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
